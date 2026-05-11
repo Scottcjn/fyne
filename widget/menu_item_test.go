@@ -30,7 +30,7 @@ func TestMenuItem_Disabled(t *testing.T) {
 		assert.Equal(t, theme.Color(theme.ColorNameDisabled), r.(*menuItemRenderer).text.Color)
 	})
 
-	t.Run("should apply themeing to disabled item SVG icon", func(t *testing.T) {
+	t.Run("should apply theming to disabled item SVG icon", func(t *testing.T) {
 		i := fyne.NewMenuItem("Disabled", func() {})
 		m := fyne.NewMenu("top", i)
 		i.Disabled = true
@@ -41,7 +41,7 @@ func TestMenuItem_Disabled(t *testing.T) {
 		assert.Equal(t, theme.NewDisabledResource(theme.AccountIcon()), r.(*menuItemRenderer).icon.Resource)
 	})
 
-	t.Run("should not apply themeing to disabled item with PNG icon", func(t *testing.T) {
+	t.Run("should not apply theming to disabled item with PNG icon", func(t *testing.T) {
 		i := fyne.NewMenuItem("Disabled", func() {})
 		m := fyne.NewMenu("top", i)
 		i.Disabled = true
