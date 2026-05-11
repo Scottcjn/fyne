@@ -42,7 +42,7 @@ More detailed release notes can be found on the [releases page](https://github.c
 * Possible crash when form is truncated when an Entry is focused
 * Alt-Tab'ing should not open MainMenu (#2998)
 * Wayland: ALT key steals focus to the menubar if it exists (#5960)
-* Extending the build-In theme only works fully when theme is set after app has started (#6056)
+* Extending the built-in theme only works fully when theme is set after app has started (#6056)
 * Multi-segment RichText not right aligning correctly (#6060)
 
 
@@ -992,7 +992,7 @@ M2 device which allowed us to complete the marked (*) issues.
 
 ### Changed
 
-* Disable Form labels when the element it applys to is disabled (#1530)
+* Disable Form labels when the element it applies to is disabled (#1530)
 * Entry popup menu now fires shortcuts so extended widgets can intercept
 * Update Android builds to SDK 30
 
