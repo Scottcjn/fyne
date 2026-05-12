@@ -61,3 +61,36 @@ func TestShortcutHandler_HandleShortcut(t *testing.T) {
 	handle.TypedShortcut(&ShortcutPaste{})
 	assert.True(t, pasteCalled)
 }
+
+func TestShortcutUndoRedoMetadata(t *testing.T) {
+	tests := []struct {
+		name         string
+		shortcut     KeyboardShortcut
+		wantName     string
+		wantKey      KeyName
+		wantModifier KeyModifier
+	}{
+		{
+			name:         "undo",
+			shortcut:     &ShortcutUndo{},
+			wantName:     "Undo",
+			wantKey:      KeyZ,
+			wantModifier: KeyModifierShortcutDefault,
+		},
+		{
+			name:         "redo",
+			shortcut:     &ShortcutRedo{},
+			wantName:     "Redo",
+			wantKey:      KeyY,
+			wantModifier: KeyModifierShortcutDefault,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assert.Equal(t, tt.wantName, tt.shortcut.ShortcutName())
+			assert.Equal(t, tt.wantKey, tt.shortcut.Key())
+			assert.Equal(t, tt.wantModifier, tt.shortcut.Mod())
+		})
+	}
+}
